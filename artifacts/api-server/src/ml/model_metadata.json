@@ -1,0 +1,1 @@
+{"best_model_name": "Gradient Boosting", "feature_names": ["age", "gender", "cancer_stage", "family_history", "smoking_status", "bmi", "cholesterol_level", "hypertension", "asthma", "cirrhosis", "other_cancer", "treatment_type", "treatment_duration_days"], "trained_at": "2026-03-15T15:58:03.828981"}

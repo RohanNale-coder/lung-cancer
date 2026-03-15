@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Lung Cancer Survival Prediction API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: ml
+    description: Machine learning prediction operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,145 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /ml/train:
+    post:
+      operationId: trainModels
+      tags: [ml]
+      summary: Train all ML models
+      description: Trains all classification models on generated synthetic data and returns metrics
+      responses:
+        "200":
+          description: Training results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TrainingResult"
+        "500":
+          description: Training error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ml/predict:
+    post:
+      operationId: predictSurvival
+      tags: [ml]
+      summary: Predict survival for a patient
+      description: Predict whether a lung cancer patient will survive based on their diagnosis data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PatientInput"
+      responses:
+        "200":
+          description: Prediction result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictionResult"
+        "400":
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Model not trained yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ml/status:
+    get:
+      operationId: getModelStatus
+      tags: [ml]
+      summary: Get model training status
+      description: Returns whether the model has been trained and which is the best model
+      responses:
+        "200":
+          description: Model status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelStatus"
+  /ml/metrics:
+    get:
+      operationId: getModelMetrics
+      tags: [ml]
+      summary: Get model comparison metrics
+      description: Returns performance metrics for all trained models
+      responses:
+        "200":
+          description: Model metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModelMetrics"
+        "503":
+          description: Model not trained yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ml/feature-importance:
+    get:
+      operationId: getFeatureImportance
+      tags: [ml]
+      summary: Get feature importance from best model
+      description: Returns feature importance scores from the best trained model
+      responses:
+        "200":
+          description: Feature importance data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureImportance"
+        "503":
+          description: Model not trained yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ml/roc-curves:
+    get:
+      operationId: getRocCurves
+      tags: [ml]
+      summary: Get ROC curve data for all models
+      description: Returns ROC curve data points for visualization
+      responses:
+        "200":
+          description: ROC curve data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RocCurveData"
+        "503":
+          description: Model not trained yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /ml/correlation:
+    get:
+      operationId: getCorrelationData
+      tags: [ml]
+      summary: Get correlation matrix data
+      description: Returns correlation matrix data for numerical features
+      responses:
+        "200":
+          description: Correlation matrix data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CorrelationData"
+        "503":
+          description: Model not trained yet
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +173,235 @@ components:
           type: string
       required:
         - status
-
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    PatientInput:
+      type: object
+      properties:
+        age:
+          type: number
+          description: Age at diagnosis
+        gender:
+          type: string
+          enum: [male, female]
+        country:
+          type: string
+        diagnosis_date:
+          type: string
+          description: Date of diagnosis (YYYY-MM-DD)
+        cancer_stage:
+          type: string
+          enum: [Stage I, Stage II, Stage III, Stage IV]
+        family_history:
+          type: string
+          enum: [yes, no]
+        smoking_status:
+          type: string
+          enum: [never, former, current]
+        bmi:
+          type: number
+        cholesterol_level:
+          type: number
+        hypertension:
+          type: string
+          enum: [yes, no]
+        asthma:
+          type: string
+          enum: [yes, no]
+        cirrhosis:
+          type: string
+          enum: [yes, no]
+        other_cancer:
+          type: string
+          enum: [yes, no]
+        treatment_type:
+          type: string
+          enum: [surgery, chemotherapy, radiation, combined]
+        end_treatment_date:
+          type: string
+          description: End of treatment date (YYYY-MM-DD)
+      required:
+        - age
+        - gender
+        - cancer_stage
+        - family_history
+        - smoking_status
+        - bmi
+        - cholesterol_level
+        - hypertension
+        - asthma
+        - cirrhosis
+        - other_cancer
+        - treatment_type
+    PredictionResult:
+      type: object
+      properties:
+        survived:
+          type: boolean
+        survival_probability:
+          type: number
+          description: Probability of survival (0-1)
+        model_used:
+          type: string
+        confidence:
+          type: string
+          enum: [low, medium, high]
+      required:
+        - survived
+        - survival_probability
+        - model_used
+        - confidence
+    ModelMetric:
+      type: object
+      properties:
+        model_name:
+          type: string
+        accuracy:
+          type: number
+        precision:
+          type: number
+        recall:
+          type: number
+        f1_score:
+          type: number
+        roc_auc:
+          type: number
+        is_best:
+          type: boolean
+      required:
+        - model_name
+        - accuracy
+        - precision
+        - recall
+        - f1_score
+        - roc_auc
+        - is_best
+    ModelMetrics:
+      type: object
+      properties:
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelMetric"
+      required:
+        - metrics
+    TrainingResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        best_model:
+          type: string
+        metrics:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelMetric"
+        training_samples:
+          type: number
+        test_samples:
+          type: number
+      required:
+        - success
+        - best_model
+        - metrics
+        - training_samples
+        - test_samples
+    ModelStatus:
+      type: object
+      properties:
+        trained:
+          type: boolean
+        best_model:
+          type: [string, "null"]
+        trained_at:
+          type: [string, "null"]
+      required:
+        - trained
+    FeatureImportanceItem:
+      type: object
+      properties:
+        feature:
+          type: string
+        importance:
+          type: number
+      required:
+        - feature
+        - importance
+    FeatureImportance:
+      type: object
+      properties:
+        features:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeatureImportanceItem"
+        model_name:
+          type: string
+      required:
+        - features
+        - model_name
+    RocCurvePoint:
+      type: object
+      properties:
+        fpr:
+          type: number
+        tpr:
+          type: number
+      required:
+        - fpr
+        - tpr
+    ModelRocCurve:
+      type: object
+      properties:
+        model_name:
+          type: string
+        auc:
+          type: number
+        points:
+          type: array
+          items:
+            $ref: "#/components/schemas/RocCurvePoint"
+      required:
+        - model_name
+        - auc
+        - points
+    RocCurveData:
+      type: object
+      properties:
+        curves:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelRocCurve"
+      required:
+        - curves
+    CorrelationCell:
+      type: object
+      properties:
+        x:
+          type: string
+        y:
+          type: string
+        value:
+          type: number
+      required:
+        - x
+        - y
+        - value
+    CorrelationData:
+      type: object
+      properties:
+        cells:
+          type: array
+          items:
+            $ref: "#/components/schemas/CorrelationCell"
+        features:
+          type: array
+          items:
+            type: string
+      required:
+        - cells
+        - features

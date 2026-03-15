@@ -1,0 +1,146 @@
+Build a complete machine learning system to predict whether a lung cancer patient will survive based on diagnosis data.
+
+🎯 Objective
+
+Create an end-to-end pipeline that:
+
+Cleans and preprocesses the dataset
+
+Performs exploratory data analysis
+
+Encodes categorical variables
+
+Handles missing values
+
+Splits data into train/test sets
+
+Trains multiple classification models
+
+Evaluates performance
+
+Selects the best model
+
+Outputs predictions for new patients
+
+📊 Dataset Columns
+
+The dataset contains the following features:
+
+id — unique patient identifier
+
+age — age at diagnosis
+
+gender — male/female
+
+country — country or region
+
+diagnosis_date — date of diagnosis
+
+cancer_stage — Stage I, II, III, IV
+
+family_history — yes/no
+
+smoking_status — never/former/current
+
+bmi — body mass index
+
+cholesterol_level — numeric
+
+hypertension — yes/no
+
+asthma — yes/no
+
+cirrhosis — yes/no
+
+other_cancer — yes/no
+
+treatment_type — surgery/chemotherapy/radiation/combined
+
+end_treatment_date — date
+
+survived — target variable (yes/no)
+
+⚙️ Requirements
+Data Processing
+
+Drop irrelevant columns (e.g., id)
+
+Convert dates to useful features (treatment duration, age at treatment, etc.)
+
+Encode categorical variables
+
+Normalize numerical features
+
+Handle class imbalance if present
+
+Models to Train
+
+Train and compare:
+
+Logistic Regression
+
+Random Forest
+
+Gradient Boosting / XGBoost
+
+Support Vector Machine
+
+Evaluation Metrics
+
+Report:
+
+Accuracy
+
+Precision
+
+Recall
+
+F1 Score
+
+ROC-AUC
+
+Confusion Matrix
+
+Select the best model based on ROC-AUC.
+
+📈 Output
+
+Provide:
+
+Clean Python code (ready to run)
+
+Model comparison table
+
+Feature importance analysis
+
+Function to predict survival for a new patient input
+
+Save the trained model to disk
+
+⭐ Bonus (if possible)
+
+Also generate:
+
+A simple Streamlit web app for user input
+
+Visualizations (correlation heatmap, distributions, ROC curves)
+
+💻 Tech Stack
+
+Use:
+
+Python
+
+Pandas, NumPy
+
+Scikit-learn
+
+Matplotlib / Seaborn
+
+XGBoost (if available)
+
+Streamlit (for UI)
+
+🧩 Final Instruction
+
+Write clean, well-commented, production-ready code in a single script, structured into functions.

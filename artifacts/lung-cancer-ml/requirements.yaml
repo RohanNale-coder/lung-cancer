@@ -1,0 +1,15 @@
+packages:
+  "recharts": "Data visualization for ML metrics and ROC curves"
+  "framer-motion": "Smooth page transitions and component animations"
+  "react-hook-form": "Complex form state management for patient data"
+  "@hookform/resolvers": "Zod schema validation for react-hook-form"
+  "date-fns": "Date formatting and manipulation"
+
+images:
+  - path: "artifacts/lung-cancer-ml/public/images/hero-medical.png"
+    description: "Clean minimal abstract medical background, soft light blue and teal gradients, white space, clinical AI feel, 4k"
+    aspect_ratio: "16:9"
+
+notes:
+  - "Relying on @workspace/api-client-react for TanStack Query hooks"
+  - "Components use standard shadcn UI present in the template"

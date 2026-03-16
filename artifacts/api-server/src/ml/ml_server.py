@@ -100,7 +100,7 @@ def main():
 
     try:
         if command == "train":
-            result = train(n_samples=5000)
+            result = train()
             # Save extra state to disk
             save_extra_state()
             print(json.dumps(result))

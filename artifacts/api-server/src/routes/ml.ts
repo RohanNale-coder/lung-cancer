@@ -18,7 +18,7 @@ const ML_SCRIPT = path.resolve(__dirname, "../ml/ml_server.py");
 
 function runPython(args: string[], inputJson?: object): Promise<object> {
   return new Promise((resolve, reject) => {
-    const proc = spawn("python3", [ML_SCRIPT, ...args], {
+const proc = spawn("python", [ML_SCRIPT, ...args], {
       env: process.env,
     });
 

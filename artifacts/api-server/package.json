@@ -4,24 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "NODE_ENV=development tsx ./src/index.ts",
-    "build": "tsx ./build.ts",
+    "dev": "cross-env PORT=8080 NODE_ENV=development npx tsx ./src/index.ts",
+    "build": "npx tsx ./build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@workspace/db": "workspace:*",
-    "@workspace/api-zod": "workspace:*",
-    "drizzle-orm": "catalog:",
+    "@workspace/db": "*",
+    "@workspace/api-zod": "*",
+    "drizzle-orm": "^0.45.1",
     "express": "^5",
     "cookie-parser": "^1.4.7",
     "cors": "^2"
   },
   "devDependencies": {
-    "@types/node": "catalog:",
+    "@types/node": "^25.3.3",
     "@types/express": "^5.0.6",
     "@types/cors": "^2.8.19",
     "@types/cookie-parser": "^1.4.10",
     "esbuild": "^0.27.3",
-    "tsx": "catalog:"
+    "tsx": "^4.21.0"
   }
 }

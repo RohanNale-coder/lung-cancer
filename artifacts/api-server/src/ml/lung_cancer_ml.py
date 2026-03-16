@@ -333,12 +333,30 @@ _model_state = {
 }
 
 
-def train(n_samples: int = 5000) -> dict:
+def train() -> dict:
     """Full training pipeline. Returns result dict."""
     global _model_state
 
-    # Generate data
-    df = generate_synthetic_dataset(n_samples=n_samples, random_state=42)
+    # Find dataset: check multiple paths relative to the script location
+    import os
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    # Script is in artifacts/api-server/src/ml/, need to go to root (4 levels up)
+    dataset_paths = [
+        os.path.join(script_dir, "../../../../attached_assets/dataset_med.csv"),  # From ml dir to root
+        os.path.join(script_dir, "../../../attached_assets/dataset_med.csv"),     # Alternative
+        "attached_assets/dataset_med.csv",  # Fallback
+    ]
+    
+    df = None
+    for path in dataset_paths:
+        abs_path = os.path.abspath(path)
+        if os.path.exists(abs_path):
+            print(f"Loading dataset from: {abs_path}")
+            df = pd.read_csv(abs_path)
+            break
+    
+    if df is None:
+        raise RuntimeError(f"Dataset not found in: {[os.path.abspath(p) for p in dataset_paths]}")
 
     # Preprocess
     X, y, feature_names, scaler, encoders = preprocess_data(df)
